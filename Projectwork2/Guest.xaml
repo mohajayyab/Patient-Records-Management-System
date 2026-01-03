@@ -1,0 +1,44 @@
+﻿<Window x:Class="Projectwork2.Guest"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Projectwork2"
+        mc:Ignorable="d"
+        Title="Guest" Height="450" Width="800">
+    <Grid>
+        <Grid.DataContext>
+            <local:PatientViewModel/>
+        </Grid.DataContext>
+
+
+        <StackPanel>
+            <!-- Input area for searching by Code Number -->
+            <StackPanel Margin="10">
+                <TextBlock Text="Enter Code Number:"/>
+                <TextBox Width="200" Text="{Binding SearchCodeNumber, UpdateSourceTrigger=PropertyChanged}"/>
+                <Button Content="Search" Command="{Binding SearchPatientCommand}" Margin="10"/>
+            </StackPanel>
+
+            <StackPanel Margin="10">
+                <TextBlock Text="Name:"/>
+                <TextBlock Text="{Binding SelectedPatient.Name}"/>
+                <TextBlock Text="Address:" Margin="0,10,0,0"/>
+                <TextBlock Text="{Binding SelectedPatient.Address}"/>
+                <TextBlock Text="Date of Birth:" Margin="0,10,0,0"/>
+                <TextBlock Text="{Binding SelectedPatient.DateOfBirth}"/>
+                <TextBlock Text="Gender:" Margin="0,10,0,0"/>
+                <TextBlock Text="{Binding SelectedPatient.Gender}"/>
+                <TextBlock Text="Code Number:" Margin="0,10,0,0"/>
+                <TextBlock Text="{Binding SelectedPatient.CodeNumber}"/>
+            </StackPanel>
+            
+
+
+
+
+        </StackPanel>
+
+
+     </Grid>
+</Window>
